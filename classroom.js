@@ -2,7 +2,7 @@
 const by = id => document.getElementById(id);
 const lessons = [
  {title:"从入射光到一级谱线",page:0,ref:"实验目的与光栅方程",steps:["汞灯经狭缝和平行光管形成平行光，垂直入射光栅。","沿入射光方向观察零级，各波长的主极大重合。","转动望远镜，在两侧寻找同一级次的蓝、绿、黄线。","正入射时 d sin φ = kλ。同一级内，长波长偏离零级更远。"],q:"在右侧一级光谱中，哪条谱线离零级最远？",choices:["蓝线 435.8 nm","绿线 546.1 nm","黄线 579.0 nm"],answer:2,hint:"固定光栅常数和级次，比较各波长对应的 sin φ。"},
- {title:"跟随分光计读双游标",page:3,ref:"表 4-1 · 左右角位置",steps:["零级中央像对准叉丝。Ⅰ 30° 00′，Ⅱ 210° 00′。","左一级绿线对准叉丝。Ⅰ 14° 10′，Ⅱ 194° 10′。","逆向转过零级，右一级绿线对准叉丝。Ⅰ 45° 50′，Ⅱ 225° 50′。","左Ⅰ 14° 10′、右Ⅰ 45° 50′；左Ⅱ 194° 10′、右Ⅱ 225° 50′。分别相减取半并求平均。"],q:"这条绿线的衍射角是多少度、多少分？",answer:"15° 50′",hint:"左右相差 31° 40′，取差值的一半。"},
+ {title:"跟随分光计读双游标",page:3,ref:"表 4-1 · 左右角位置",steps:["选定同一级绿线，先转向左侧。图中为示例刻度。","左侧对准叉丝后读取两个游标，分别记入左Ⅰ、左Ⅱ。","再转到右侧同级绿线，读取右Ⅰ、右Ⅱ。","对应游标求左右角差的一半，再将两次衍射角平均。"],q:"根据动画的四个示例读数，这条绿线的衍射角是多少度？",answer:10,hint:"同一游标的左右读数相差 20°，零级在两侧谱线中间。"},
  {title:"调节狭缝观察黄双线",page:5,ref:"思考题 · 狭缝宽度",steps:["观察 577.0 nm 和 579.0 nm 两条黄线。画面为局部放大示意。","入口狭缝较窄时谱线较细，通光量较小。","逐渐加宽狭缝，谱线变亮，同时线像变宽。","两条线的中心位置保持不变，但宽线像开始重叠。"],q:"黄双线很亮却难以区分。保持级次和光栅不变，先怎样调节？",choices:["适当收窄入口狭缝","继续加宽入口狭缝"],answer:0,hint:"比较两条线中心之间的距离和每条线本身的宽度。"}
 ];
 const profile=JSON.parse(sessionStorage.getItem("grating-login")||"null");
@@ -35,15 +35,11 @@ function draw(){
   label("平行入射光",58,211);label("光栅",305,253);line(ox,oy,760,oy,"#adc2bf",2);label("零级",770,172);
   [435.8,546.1,579].forEach((w,i)=>{const color=["#779aff","#80e5a2","#ffdc79"][i],dy=430*Math.tan(Math.asin(w/2000));for(const dir of [-1,1]){const endY=oy+dir*dy;const f=Math.min(1,Math.max(.09,(t-.22)*1.65));line(ox,oy,ox+430*f,oy+dir*dy*f,color,2);if(i===1)label(dir<0?"左一级":"右一级",770,endY+6,color,16)}});
  }else if(lesson===1){
-  const phi=15+50/60;
-  const angle=manualAngle??(30-phi*Math.min(1,t*4)+2*phi*Math.min(1,Math.max(0,t*4-1)));
-  label("望远镜视野",62,54);ctx.save();ctx.beginPath();ctx.arc(165,165,83,0,Math.PI*2);ctx.fillStyle="#081b1c";ctx.fill();ctx.clip();
-  for(const offset of [-phi,0,phi]){
-    const x=165+(30+offset-angle)*12;line(x,80,x,250,offset?"#69ee9b":"white",5);
-  }
-  line(165,80,165,250,"#919f96",1);line(80,165,250,165,"#919f96",1);ctx.restore();
-  label(t===0?"零级中央像":t<=.25?"左一级绿线":"右一级绿线",68,284,"#c6edda",17);
-  drawDial(ctx,angle);
+  const a=t<.5?-10:10,shift=Math.max(0,Math.min(1,(t-.4)*5));
+  label("望远镜视野",62,54);ctx.save();ctx.beginPath();ctx.arc(165,165,83,0,Math.PI*2);ctx.fillStyle="#081b1c";ctx.fill();ctx.clip();line(165,80,165,250,"#919f96",1);line(80,165,250,165,"#919f96",1);
+  const pos=165+(t<.4?55*Math.max(0,1-t*5):45*Math.sin(shift*Math.PI));line(pos,80,pos,250,"#69ee9b",5);ctx.restore();
+  label("一级绿线 · 546.1 nm",68,284,"#9bf0b3",17);
+  drawDial(ctx,20+20*shift);
  }else{
   const width=3+37*t,amplitude=.38+.62*t;for(let x=90;x<790;x++){const strength=Math.exp(-((x-420)**2)/(2*width**2))+Math.exp(-((x-470)**2)/(2*width**2));ctx.fillStyle="rgba(255,218,89,"+Math.min(1,amplitude*strength)+")";ctx.fillRect(x,75,1,135)}
   label("577.0 nm",326,248,"#e9d28c");label("579.0 nm",472,248,"#e9d28c");label("入口狭缝　"+(t<.35?"窄":t<.7?"中等":"宽"),65,50);label("局部视野 · 定性示意",605,300);
@@ -62,21 +58,7 @@ function select(i){resetDial();stop();lesson=i;progress=0;const u=lessons[i];
  by("question").textContent=u.q;by("answers").replaceChildren();by("feedback").textContent=draft.attempts[i].length?"上次作答："+draft.attempts[i].at(-1).value:"";
  for(const [j,b] of [...by("lessons").children].entries())b.classList.toggle("active",i===j);
  if(u.choices){u.choices.forEach((c,j)=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>answer(j);by("answers").append(b)})}
- else{
-   const saved=String(draft.quizInputs?.[i]??"");
-   const parts=saved.includes("°")?saved.split(/[°′]/).map(v=>v.trim()):["",""];
-   if(saved&&!saved.includes("°")&&Number.isFinite(Number(saved))){parts[0]=Math.floor(Number(saved));parts[1]=Math.round((Number(saved)%1)*60)}
-   const fields=["度","分"].map((name,j)=>{
-     const label=document.createElement("label"),input=document.createElement("input");
-     label.textContent=name+(j?"（′）":"（°）");input.type="number";input.min=0;input.max=j?59:90;input.step=1;input.required=true;input.value=parts[j]??"";
-     input.oninput=()=>{(draft.quizInputs??={})[i]=fields[0].value+"° "+fields[1].value+"′";save()};
-     label.append(input);by("answers").append(label);return input;
-   });
-   const b=document.createElement("button");b.textContent="检查读数";b.onclick=()=>{
-     if(fields.every(field=>field.reportValidity()))answer(Number(fields[0].value)+"° "+fields[1].value.padStart(2,"0")+"′");
-   };by("answers").append(b);
- }
-
+ else{const input=document.createElement("input");input.type="number";input.placeholder="衍射角 / °";input.value=draft.quizInputs?.[i]??"";input.oninput=()=>{draft.quizInputs??={};draft.quizInputs[i]=input.value;save()};input.setAttribute("aria-label","衍射角（度）");const b=document.createElement("button");b.textContent="检查读数";b.onclick=()=>{if(input.value)answer(Number(input.value))};by("answers").append(input,b)}
  draw();
 }
 lessons.forEach((u,i)=>{const b=document.createElement("button");b.textContent="0"+(i+1)+"　"+u.title;b.onclick=()=>select(i);by("lessons").append(b)});

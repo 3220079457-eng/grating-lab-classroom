@@ -56,15 +56,15 @@ function load(){
   const demo=el('mode').value==='demo';
   const raw=rows.map(([k,,w])=>{
     const a=Math.asin(k*w/2000)*180/Math.PI;
-    return demo?[10-a,190-a,10+a,190+a].map(n=>formatDegMin((n+360)%360)):['','','',''];
+    return demo?[10-a,190-a,10+a,190+a].map(n=>((n+360)%360).toFixed(3)):['','','',''];
   });
   data=JSON.parse(localStorage.getItem(key())||'null')||{raw,instrument:'',grating:'',note:''};
   const body=el('record').querySelector('tbody');body.replaceChildren();
   for(const id of ['instrument','grating','major','labDate','width','procedurePlan','work','note'])el(id).value=data[id]??'';
   rows.forEach(([k,name,w],i)=>{
     const row=body.insertRow();row.insertCell().textContent=k;row.insertCell().textContent=w?name+' '+w:name;
-    data.raw[i].forEach((v,j)=>{if(!k && j>=2){row.insertCell().textContent='—';return}const field=document.createElement('input');field.value=Number.isFinite(parseAngle(v))?formatDegMin(parseAngle(v)):v;
-      field.setAttribute('aria-label',k+'级'+name+['左 I','左 II','右 I','右 II'][j]);field.oninput=()=>{data.checked=false;data.raw[i][j]=field.value;persist();invalidate()};field.onblur=()=>{const angle=parseAngle(field.value);if(Number.isFinite(angle)){field.value=formatDegMin(angle);data.raw[i][j]=field.value;persist()}};row.insertCell().append(field)});
+    data.raw[i].forEach((v,j)=>{if(!k && j>=2){row.insertCell().textContent='—';return}const field=document.createElement('input');field.value=v;
+      field.setAttribute('aria-label',k+'级'+name+['左 I','左 II','右 I','右 II'][j]);field.oninput=()=>{data.checked=false;data.raw[i][j]=field.value;persist();invalidate()};row.insertCell().append(field)});
     for(let j=0;j<4;j++)row.insertCell().className='computed';
   });
   el('phi').value=data.phi||'';el('spacing').value=data.spacing||'';el('pick').value=data.pick||'1';invalidate();if(data.checked)render();
@@ -72,7 +72,7 @@ function load(){
 function render(){
   const points=[];let invalid=0;
   rows.forEach((row,i)=>{const p=measuredLine(data,i);if(!p){if(i&&data.raw[i].some(v=>v.trim()))invalid++;return}
-    points.push(p);const cells=el('record').querySelector('tbody').rows[i].cells;cells[6].textContent=formatDegMin(p.phiI);cells[7].textContent=formatDegMin(p.phiII);cells[8].textContent=formatDegMin(p.phi);cells[9].textContent=p.d.toFixed(1)});
+    points.push(p);const cells=el('record').querySelector('tbody').rows[i].cells;cells[6].textContent=p.phiI.toFixed(3);cells[7].textContent=p.phiII.toFixed(3);cells[8].textContent=p.phi.toFixed(3);cells[9].textContent=p.d.toFixed(1)});
   drawDispersion(el('plot'),points);
   const summaries=gratingSummary(data);
   if(invalid)summaries.push('有 '+invalid+' 行不完整或角度无效，未绘制。'); el('stats').replaceChildren(...summaries.map(text=>{const p=document.createElement('p');p.textContent=text;return p}));

@@ -3,11 +3,6 @@ const lines=[['蓝',435.8],['绿',546.1],['黄一',577],['黄二',579]];
 const rows=[[0,'中央像',0],...[1,2].flatMap(k=>lines.map(([name,w])=>[k,name,w]))];
 const radians=Math.PI/180;
 
-function formatDegMin(degrees){
- if(!Number.isFinite(degrees))return "";
- const total=Math.round(degrees*60)%21600;
- return Math.floor(total/60)+"° "+String(total%60).padStart(2,"0")+"′";
-}
 function parseAngle(value){
   const text=String(value??'').normalize("NFKC").trim()
     .replace(/^(\d+)\s*[°度]\s*(\d+(?:\.\d+)?)\s*(?:['’′分])?$/,"$1 $2")
