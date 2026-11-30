@@ -10,3 +10,12 @@
 @media print{body.print-report>*:not(main),body.print-report main>*:not(#report),body.print-report #report>*:not(.paper){display:none!important}body.print-report main,body.print-report #report,body.print-report #report .paper{display:block!important;width:auto;margin:0;padding:0;border:0;overflow:visible;background:white}body.print-report{background:white;font:10.5pt/1.5 SimSun,serif}.paper h1,.paper h2,.paper strong{break-after:avoid}.paper h1{text-align:center}.paper tr,.paper img,.paper svg{break-inside:avoid}.paper table{border-collapse:collapse;font-size:8pt}.paper th,.paper td{padding:3px;border:1px solid #aaa}.paper h2{margin:12pt 0 4pt;font-size:14pt}}
 
 #verdict{white-space:pre-line}
+
+.bands i{left:var(--target);animation-name:split-spectrum}
+.bands .central{left:50%;background:white;animation:none}
+@keyframes split-spectrum{0%,12%{left:50%}65%,100%{left:var(--target)}}
+@media(prefers-reduced-motion:reduce){.bands i{animation:none}}
+.controls [aria-pressed=true]{outline:3px solid #367b68;outline-offset:2px}
+.dial-fine{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap}
+.raw-sheet{display:none}
+@media print{.raw-sheet{display:block;break-before:page;page-break-before:always}.raw-sheet td{height:8mm}.raw-sheet>div{height:55mm}}

@@ -26,8 +26,7 @@ thoughtPrompts.forEach((prompt,i)=>{
   label.append(input);by("thinking").append(label);
 });
 function currentReport(){
- const m=readMeasurements();if(!draft.student.trim()||!draft.analysis.trim())throw Error("请填写姓名或课堂代号，以及实验分析。");
- if(!m||!rows.some((_,i)=>measuredLine(m,i)))throw Error("请先在表 4-1 的课堂实测区填写至少一条谱线的四个有效读数；请复核角度格式和左右位置。");
+ const m=readMeasurements()||{raw:rows.map(()=>["","","",""]),major:"",labDate:"",width:"",instrument:"",grating:""};
  return {format:"grating-report-1",id:draft.id,version:draft.version+1,student:draft.student.trim(),responses:draft.responses||{},identity:draft.identity||{},sketch:draft.sketch||"",discussion:draft.analysis,figure:draft.figure,attempts:draft.attempts,prepChecks:draft.prepChecks||{},measurement:m,reflections:draft.reflections||{},submitted:new Date().toISOString()};
 }
 by("submit").onclick=()=>{try{const report=currentReport();download(report,report.student+"-光栅报告-v"+report.version+".json");draft.version=report.version;save();by("submitStatus").textContent="已生成第 "+report.version+" 版作业，请通过课程约定渠道发给教师。"}catch(e){by("submitStatus").textContent=e.message}};
@@ -36,10 +35,10 @@ async function loadFile(input){const f=input.files[0];if(!f||f.size>6e6)throw Er
 let incoming=null;
 by("incoming").onchange=async e=>{incoming=null;by("grading").hidden=true;try{
  const r=await loadFile(e.target);if(!validReport(r))throw Error("请选择学生导出的光栅报告。");incoming=r;by("grading").hidden=false;by("teacherMessage").textContent="已打开报告，第 "+r.version+" 版。";by("studentName").textContent=r.student;
- const panel=by("evidence");panel.replaceChildren(); renderIdentity(panel,r); renderSketch(panel,r.sketch);Object.entries(r.responses||{}).forEach(([i,answers])=>{if(rubrics[i]&&Array.isArray(answers)){writeText(panel,"h3",stageNames[i]);answers.forEach(a=>writeText(panel,"p",String(a)))}});r.attempts.forEach((a,i)=>writeText(panel,"p",lessons[i].title+"　"+(a.length?"首次："+a[0].value+"；共 "+a.length+" 次，末次"+(a.at(-1).ok?"正确":"需复习"):"尚无作答")));
+ const panel=by("evidence");panel.replaceChildren(); renderIdentity(panel,r); renderSketch(panel,r.sketch);Object.entries(r.responses||{}).forEach(([i,answers])=>{if(rubrics[i]&&Array.isArray(answers)){writeText(panel,"h3",stageNames[i]);answers.forEach((a,j)=>writeText(panel,"p",(rubrics[i][j]?.[0]||"")+"　"+String(a)))}});r.attempts.forEach((a,i)=>writeText(panel,"p",lessons[i].title+"　"+(a.length?"首次："+a[0].value+"；共 "+a.length+" 次，末次"+(a.at(-1).ok?"正确":"需复习"):"尚无作答")));
  writeText(panel,"h3","表 4-1 · 原始读数");writeText(panel,"p","仪器："+(r.measurement.instrument||"未填写")+"　光栅："+(r.measurement.grating||"未填写"));
  const wrap=document.createElement("div");wrap.className="scroll";panel.append(wrap);const table=document.createElement("table");wrap.append(table);const head=table.insertRow();["谱线","左Ⅰ","左Ⅱ","右Ⅰ","右Ⅱ","φⅠ / °","φⅡ / °","平均 φ / °","dᵢ / nm"].forEach(s=>writeText(head,"th",s));
- r.measurement.raw.forEach((row,i)=>{const tr=table.insertRow();writeText(tr,"th",i?Math.ceil(i/4)+" 级 · "+["蓝","绿","黄一","黄二"][(i-1)%4]:"零级");row.forEach(v=>writeText(tr,"td",v||"—"));const p=measuredLine(r.measurement,i);[p?.phiI,p?.phiII,p?.phi,p?.d].forEach((v,j)=>writeText(tr,"td",v==null?"—":v.toFixed(j===3?1:3)))});
+ r.measurement.raw.forEach((row,i)=>{const tr=table.insertRow();writeText(tr,"th",i?Math.ceil(i/4)+" 级 · "+["蓝","绿","黄一","黄二"][(i-1)%4]:"零级");row.forEach(v=>writeText(tr,"td",formatDegMin(parseAngle(v))||v||"—"));const p=measuredLine(r.measurement,i);[p?.phiI,p?.phiII,p?.phi,p?.d].forEach((v,j)=>writeText(tr,"td",v==null?"—":(j===3?v.toFixed(1):formatDegMin(v))))});
  writeText(panel,"h3","数据处理与观察");const chart=document.createElement("div");panel.append(chart);drawDispersion(chart,rows.map((_,i)=>measuredLine(r.measurement,i)).filter(Boolean));gratingSummary(r.measurement).forEach(s=>writeText(panel,"p",s));if(r.measurement.procedurePlan){writeText(panel,"strong","测量方案与注意事项");writeText(panel,"p",r.measurement.procedurePlan)}writeText(panel,"p",r.measurement.work||"");writeText(panel,"p",r.measurement.note||"");writeText(panel,"h3","教材思考题");thoughtPrompts.forEach((prompt,i)=>{writeText(panel,"strong",prompt);writeText(panel,"p",r.reflections?.[i]||"未作答")});writeText(panel,"h3","分析与讨论");writeText(panel,"p",r.discussion);
  if(r.figure){const img=document.createElement("img");img.src=r.figure;img.alt="学生光路图或推导";panel.append(img)}
  by("score").value=by("comment").value="";
