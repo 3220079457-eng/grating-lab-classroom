@@ -64,7 +64,9 @@ function draw(){
   label(centered,68,284,"#c6edda",17);
   drawDial(ctx,angle);
  }else{
-  const width=3+37*t,amplitude=.38+.62*t;for(let x=90;x<790;x++){const strength=Math.exp(-((x-420)**2)/(2*width**2))+Math.exp(-((x-470)**2)/(2*width**2));ctx.fillStyle="rgba(255,218,89,"+Math.min(1,amplitude*strength)+")";ctx.fillRect(x,75,1,135)}
+  const halfWidth=Math.round(2+27*t**3);
+  ctx.fillStyle="hsl(48 94% "+Math.round(47+17*t)+"%)";
+  for(const center of [420,470])ctx.fillRect(center-halfWidth,75,2*halfWidth,135);
   label("577.0 nm",326,248,"#e9d28c");label("579.0 nm",472,248,"#e9d28c");label("入口狭缝　"+(t<.35?"窄":t<.7?"中等":"宽"),65,50);label("局部视野 · 定性示意",605,300);
  }
  const step=Math.min(3,Math.floor(progress/25));let caption=lessons[lesson].steps[step];
