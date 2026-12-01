@@ -59,3 +59,12 @@
  .handwriting-space{height:55mm;border:1px solid #777}
  .raw-sheet>p:last-child{text-align:right;margin-top:7mm}
 }
+
+#references{margin:1rem 0}
+#referenceScore,#printProgress{font-size:.92rem}
+#printProgress{flex-basis:100%;margin:.35rem 0}
+#printProgress a{display:inline-block;margin-right:.5em;text-decoration:underline}
+@media print{
+ body.report-locked>*{display:none!important}
+ body.report-locked::before{content:"请在全部七个环节查看参考答案后，再打印实验报告。";display:block}
+}

@@ -17,39 +17,97 @@ function refresh(){
 }
 function dirty(i){
  save();
- document.querySelector(".paper")?.remove();refresh();
+ document.querySelector(".paper")?.remove();updateReferenceGate();refresh();
 }
-function referenceBox(entries){
- const box=el("details");box.id="references";
- box.append(el("summary","查看参考答案"));
- for(const [prompt,reference] of entries)box.append(el("h3",prompt),el("p",reference));
- return box;
+function stageChecks(id){
+ if(id===5)return calculationChecks(measurementSnapshot(by("mode").value),Number(by("pick").value));
+ if(id===6)return writingChecks(thoughtReferences,draft.reflections);
+ return writingChecks(rubrics[id],draft.responses[id]);
+}
+function referenceBox(){
+ const box=el("section");box.id="references";
+ const toggle=action("查看参考答案",()=>{
+   if(!updateReferenceGate())return;
+   const content=by("referenceContent");
+   if(content.hidden){
+     const entries=stage===6?thoughtReferences:rubrics[stage];
+     for(const [prompt,reference] of entries)content.append(el("h3",prompt),el("p",reference));
+     (draft.referenceViews??={})[stage]=true;
+     save();updatePrintGate();
+   }else content.replaceChildren();
+   content.hidden=!content.hidden;
+   toggle.setAttribute("aria-expanded",String(!content.hidden));
+   toggle.textContent=content.hidden?"查看参考答案":"收起参考答案";
+ });
+ toggle.id="showReferences";toggle.setAttribute("aria-controls","referenceContent");
+ toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-describedby","referenceScore");
+ const score=el("p");score.id="referenceScore";score.setAttribute("role","status");
+ const content=el("div");content.id="referenceContent";content.hidden=true;
+ box.append(toggle,score,content);return box;
+}
+function updateReferenceGate(){
+ const toggle=by("showReferences");if(!toggle)return false;
+ const checks=stageChecks(stage),hits=checks.filter(Boolean).length,passed=2*hits>checks.length;
+ const unit=stage===5?"计算项":"作答要点";
+ const rate=Math.round(1000*hits/checks.length)/10;
+ const hint=stage===5?"请在「数据处理与核对」填写同一行的 φ 和 d，可用实测或模拟数据。":"";
+ by("referenceScore").textContent=unit+"符合 "+hits+" / "+checks.length+"（"+rate+"%）。"+
+   (passed?"可以查看参考答案。":"须超过 50% 才能查看。"+hint);
+ toggle.disabled=!passed;
+ if(!passed){
+   by("referenceContent").hidden=true;by("referenceContent").replaceChildren();
+   toggle.setAttribute("aria-expanded","false");toggle.textContent="查看参考答案";
+ }
+ return passed;
 }
 function written(){
  form.replaceChildren();
- by("thinking").querySelector("details")?.remove();
- if(stage===6)by("thinking").append(referenceBox(thoughtReferences));
+ by("thinking").querySelector("#references")?.remove();
+ if(stage===6)by("thinking").append(referenceBox());
  const entries=rubrics[stage];if(!entries||stage>=6)return;
- if(stage===5){form.append(referenceBox(entries));return}
- const card=el("article");card.className="card";card.append(el("h2",stageNames[stage]),el("p","按条用自己的话填写，可随时展开参考答案自查。"));
+ if(stage===5){form.append(referenceBox());return}
+ const card=el("article");card.className="card";card.append(el("h2",stageNames[stage]),el("p","按条用自己的话填写。本环节按作答要点核对，正确率超过 50% 后可查看参考答案。"));
  const answers=draft.responses[stage]??=entries.map(()=>"");
  entries.forEach(([prompt],i)=>{const label=el("label",prompt),area=el("textarea");area.value=answers[i]||"";area.rows=2;area.oninput=()=>{answers[i]=area.value;dirty(stage)};label.append(area);card.append(label)});
- card.append(referenceBox(entries));form.append(card);
+ card.append(referenceBox());form.append(card);
  const reviewIndices=[[0],[1],[],[2,3],[],[]][stage];
  for(const i of reviewIndices){
    const [question,options,correct,reason]=prepChecks[i],practice=el("details");practice.className="card";practice.append(el("summary","随堂练习 · "+question));
    const result=el("p",draft.prepChecks?.[i]?.at(-1)?.value||"");options.forEach((option,j)=>practice.append(action(option,()=>{draft.prepChecks??={};(draft.prepChecks[i]??=[]).push({value:option,ok:j===correct});save();result.textContent=(j===correct?"正确。":"再想想。")+reason})));practice.append(result);form.append(practice);
  }
 }
-const submitted=by("submit"),outputs=el("div");outputs.id="reportActions";submitted.before(outputs);outputs.append(action("预览报告",()=>previewReport().scrollIntoView({block:"start"})),action("打印 / 导出 PDF",async()=>{const p=previewReport();if(!p)return;await Promise.all([...p.querySelectorAll("img")].map(im=>im.decode().catch(()=>{})));document.body.classList.add("print-report");window.print()}),submitted);
+const submitted=by("submit"),outputs=el("div");outputs.id="reportActions";submitted.before(outputs);
+const printButton=action("打印 / 导出 PDF",async()=>{
+ if(!updatePrintGate())return;
+ const paper=previewReport();
+ await Promise.all([...paper.querySelectorAll("img")].map(im=>im.decode().catch(()=>{})));
+ if(!by("report").hidden && updatePrintGate())window.print();
+});
+const printProgress=el("p");printProgress.id="printProgress";
+printButton.setAttribute("aria-describedby","printProgress");
+outputs.append(action("预览报告",()=>previewReport().scrollIntoView({block:"start"})),printButton,submitted,printProgress);
+function updatePrintGate(){
+ const missing=journeyOrder.filter(id=>draft.referenceViews?.[id]!==true);
+ printButton.disabled=missing.length>0;
+ document.body.classList.toggle("report-locked",!by("report").hidden&&printButton.disabled);
+ printProgress.replaceChildren();
+ if(!missing.length){printProgress.textContent="已查看全部 7 个环节的参考答案，可以导出 PDF。";return true}
+ printProgress.append("已查看 "+(7-missing.length)+" / 7 个环节的参考答案。导出 PDF 前还需查看：");
+ for(const id of missing){
+   const link=el("a",(journeyOrder.indexOf(id)+1)+" "+stageNames[id]);link.href=stepHash(id);
+   printProgress.append(" ",link);
+ }
+ return false;
+}
 window.addEventListener("beforeprint",()=>{
- if(!profile||by("report").hidden)return;
+ if(!profile||by("report").hidden||!updatePrintGate())return;
  if(!by("report").querySelector(".paper"))previewReport();
  document.body.classList.add("print-report");
 });
 window.addEventListener("afterprint",()=>document.body.classList.remove("print-report"));
 by("report").addEventListener("input",()=>dirty(6));
-by("measure").addEventListener("input",e=>{if(e.target.id!=="mode"&&by("mode").value==="real")dirty(5)});
+by("measure").addEventListener("input",e=>{if(stage===5&&e.target.id!=="mode")updateReferenceGate()});
+by("mode").addEventListener("change",()=>{if(stage===5)updateReferenceGate()});
 const studentPage=()=>location.hash!=="#teacher"&&location.hash!=="#shelf"&&!!location.hash;
 function route(){
  stop();
@@ -57,7 +115,7 @@ function route(){
  by("shelf").hidden=!(shelf||(!profile&&!teacher));by("teacher").hidden=!teacher;
  document.querySelector(".mast").hidden=!active;nav.hidden=advance.hidden=!active;
  by("logout").hidden=!profile;by("learn").hidden=by("measure").hidden=by("report").hidden=true;
- if(!active){if(studentPage()&&!by("login").open)by("login").showModal();return}
+ if(!active){updatePrintGate();if(studentPage()&&!by("login").open)by("login").showModal();return}
  const hash=location.hash.slice(1),requested=/^step-[1-7]$/.test(hash)?journeyOrder[Number(hash.slice(5))-1]:({learn:draft.lastStage??0,report:6,sim:4,quiz:4,data:5,review:6})[hash]??0;
  stage=requested;draft.lastStage=stage;save();history.replaceState(null,"",stepHash(stage));
  by("who").textContent=profile.student+" · "+profile.number;
@@ -65,7 +123,7 @@ function route(){
  const visiblePanels=[[0],[1],[],[2,3],[4],[],[]][stage];prepPanels.forEach((panel,i)=>panel.hidden=!visiblePanels.includes(i));
  by("materials").hidden=stage>3;written();
  if(stage===5)by("measure").append(form);else by("learn").prepend(form);
- form.hidden=stage===6;refresh();if(stage===6)previewReport();
+ form.hidden=stage===6;updateReferenceGate();updatePrintGate();refresh();if(stage===6)previewReport();
  window.scrollTo(0,0);
 }
 by("continue").onclick=()=>{const next=journeyOrder[journeyOrder.indexOf(stage)+1];if(next!==undefined)location.hash=stepHash(next)};

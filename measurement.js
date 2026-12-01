@@ -1,3 +1,12 @@
+function calculationChecks(record,index){
+  const point=measuredLine(record,index);
+  const phi=parseAngle(record.phi);
+  const spacing=Number(record.spacing);
+  return [
+    !!point && Number.isFinite(phi) && Math.abs(phi-point.phi)<=0.02,
+    !!point && Number.isFinite(spacing) && spacing>0 && Math.abs(spacing-point.d)<=Math.max(2,point.d*.002)
+  ];
+}
 const measurementSnapshot=(()=>{
 const el=id=>document.getElementById(id);
 let data;
@@ -12,7 +21,7 @@ function calculationIssue(){
   if(!point)return '待核对谱线需要四个有效且左右不重合的读数。';
   const phi=parseAngle(data.phi);
   if(!Number.isFinite(phi)||!(Number(data.spacing)>0))return '请填写有效的 φ（度 分）和 d（nm）。';
-  if(Math.abs(phi-point.phi)>0.02||Math.abs(+data.spacing-point.d)>Math.max(2,point.d*.002)){
+  if(!calculationChecks(data,Number(el('pick').value)).every(Boolean)){
     return '所选谱线的 φ 或 d 未吻合。请复查待核对行、度与弧度，以及跨零角差是否取半。';
   }
   return '';

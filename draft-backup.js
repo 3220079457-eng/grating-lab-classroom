@@ -25,6 +25,7 @@
       isText(d.analysis) && (d.materialText == null || isText(d.materialText)) &&
       Array.isArray(d.attempts) && d.attempts.length === lessons.length && d.attempts.every(isHistory) &&
       indexedValues(d.responses, answers => Array.isArray(answers) && answers.every(v => v === null || isText(v))) &&
+      (d.referenceViews == null || (isObject(d.referenceViews) && Object.entries(d.referenceViews).every(([id,v])=>/^[0-6]$/.test(id) && v===true))) &&
       indexedValues(d.reflections, isText) && indexedValues(d.prepChecks, isHistory) &&
       indexedValues(d.quizInputs, v => isText(v) || Number.isFinite(v)) &&
       (d.lastStage == null || (Number.isInteger(d.lastStage) && d.lastStage >= 0 && d.lastStage < stageNames.length)) &&
