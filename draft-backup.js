@@ -82,7 +82,7 @@
       try { localStorage.setItem(draftKey, JSON.stringify(restored)); }
       catch { throw Error("恢复未完成，原草稿已保留。请检查浏览器存储空间或更换设备重试。"); }
       try { sessionStorage.setItem(noticeKey, "1"); } catch {}
-      history.replaceState(null, "", "#step-" + ((work.lastStage ?? 0) + 1));
+      history.replaceState(null, "", stepHash(work.lastStage ?? 0));
       location.reload();
     } catch (error) {
       status.textContent = error.message;

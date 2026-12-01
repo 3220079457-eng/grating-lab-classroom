@@ -1,14 +1,17 @@
 "use strict";
 const stageNames=["实验目的","实验仪器","实验步骤与注意事项","实验原理","仿真与自测","实测记录（表4-1）","导出实验报告"];
+// These IDs also index stored answers and reports. Only their classroom order changes.
+const journeyOrder=[0,1,3,2,4,5,6];
+const stepHash=id=>"#step-"+(journeyOrder.indexOf(id)+1);
 draft.responses ??= {};
 // Older drafts stored the three observations together in the first field.
 const observations = draft.responses[4] ??= [];
 while (observations.length < 3) observations.push("");
 let stage = 0;
 const nav=by("journey"), advance=by("advance"),form=by("entryForm");
-const topButtons=stageNames.map((name,i)=>{const b=action((i+1)+" "+name,()=>location.hash="step-"+(i+1));nav.append(b);return b});
+const topButtons=journeyOrder.map((id,i)=>{const b=action((i+1)+" "+stageNames[id],()=>location.hash=stepHash(id));nav.append(b);return b});
 function refresh(){
- topButtons.forEach((b,i)=>b.setAttribute("aria-current",i===stage?"step":"false"));
+ topButtons.forEach((b,i)=>b.setAttribute("aria-current",journeyOrder[i]===stage?"step":"false"));
  by("continue").hidden=stage===6;
  advance.hidden=stage===6;
 }
@@ -55,8 +58,8 @@ function route(){
  document.querySelector(".mast").hidden=!active;nav.hidden=advance.hidden=!active;
  by("logout").hidden=!profile;by("learn").hidden=by("measure").hidden=by("report").hidden=true;
  if(!active){if(studentPage()&&!by("login").open)by("login").showModal();return}
- const hash=location.hash.slice(1),requested=/^step-[1-7]$/.test(hash)?Number(hash.slice(5))-1:({learn:draft.lastStage??0,report:6,sim:4,quiz:4,data:5,review:6})[hash]??0;
- stage=requested;draft.lastStage=stage;save();history.replaceState(null,"","#step-"+(stage+1));
+ const hash=location.hash.slice(1),requested=/^step-[1-7]$/.test(hash)?journeyOrder[Number(hash.slice(5))-1]:({learn:draft.lastStage??0,report:6,sim:4,quiz:4,data:5,review:6})[hash]??0;
+ stage=requested;draft.lastStage=stage;save();history.replaceState(null,"",stepHash(stage));
  by("who").textContent=profile.student+" · "+profile.number;
  by("learn").hidden=stage===6;by("measure").hidden=stage!==5;by("report").hidden=stage!==6;
  const visiblePanels=[[0],[1],[],[2,3],[4],[],[]][stage];prepPanels.forEach((panel,i)=>panel.hidden=!visiblePanels.includes(i));
@@ -65,7 +68,7 @@ function route(){
  form.hidden=stage===6;refresh();if(stage===6)previewReport();
  window.scrollTo(0,0);
 }
-by("continue").onclick=()=>{if(stage<6)location.hash="step-"+(stage+2)};
+by("continue").onclick=()=>{const next=journeyOrder[journeyOrder.indexOf(stage)+1];if(next!==undefined)location.hash=stepHash(next)};
 const login=by("login");login.querySelector("form").onsubmit=e=>{
  e.preventDefault();const f=e.target.elements,name=f.student.value.trim(),id=f.number.value.trim();
  if(!name||!id||f.password.value!==courseConfig.password){login.querySelector("p").textContent="请检查姓名、学号与课堂密码。";return}
