@@ -1,9 +1,10 @@
-(()=>{
+const measurementSnapshot=(()=>{
 const el=id=>document.getElementById(id);
 let data;
-function key(){return measurementKey(el('mode').value)}
+const mode=()=>el('mode').value;
 function persist(){
- try{localStorage.setItem(key(),JSON.stringify(data));showSaveStatus(true)}
+ if(draft.measurements){draft.measurements[mode()]=data;save();return}
+ try{localStorage.setItem(measurementKey(mode()),JSON.stringify(data));showSaveStatus(true)}
  catch{showSaveStatus(false)}
 }
 function calculationIssue(){
@@ -22,7 +23,7 @@ function load(){
     const a=Math.asin(k*w/2000)*180/Math.PI;
     return demo?[10-a,190-a,10+a,190+a].map(n=>formatDegMin((n+360)%360)):['','','',''];
   });
-  data=measurementForDisplay(JSON.parse(localStorage.getItem(key())||'null')||{raw});
+  data=measurementForDisplay(storedMeasurement(mode())||{raw});
   const body=el('record').querySelector('tbody');body.replaceChildren();
   for(const id of ['instrument','grating','major','labDate','width','procedurePlan','work','note'])el(id).value=data[id]??'';
   rows.forEach(([k,name,w],i)=>{
@@ -52,9 +53,5 @@ for(const id of ['phi','spacing','pick'])el(id).oninput=()=>{data[id]=el(id).val
 el('mode').value=draft.measurementMode||'real';
 el('mode').onchange=()=>{draft.measurementMode=el('mode').value;save();load()};
 load();
-
-
-
-
-
+return source=>source===mode()?data:storedMeasurement(source);
 })();

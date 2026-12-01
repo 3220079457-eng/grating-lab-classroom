@@ -1,5 +1,5 @@
 "use strict";
-const readMeasurements=()=>JSON.parse(localStorage.getItem(measurementKey("real"))||"null");
+const readMeasurements=()=>storedMeasurement("real");
 function writeText(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
 for(const id of ["analysis"]){by(id).value=draft[id];by(id).oninput=()=>{draft[id]=by(id).value;save()}}
 function displayPhoto(id,url){const img=by(id+"View");img.hidden=!url;if(url)img.src=url;else img.removeAttribute("src")}

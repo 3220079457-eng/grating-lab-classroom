@@ -11,6 +11,11 @@ const draftKey="optics-class-draft-v1"+suffix;
 const measurementKey=mode=>"grating-measure-v1-"+mode+suffix;
 const draft=JSON.parse(localStorage.getItem(draftKey)||"null") || {id:crypto.randomUUID(),version:0,attempts:[[],[],[]],student:"",analysis:"",figure:"",material:""};
 if(profile){draft.student=profile.student;draft.identity={...draft.identity,number:profile.number}}
+// Restores write the draft and both measurement modes together in one atomic storage operation.
+function storedMeasurement(mode){
+ if(draft.measurements)return draft.measurements[mode];
+ return JSON.parse(localStorage.getItem(measurementKey(mode)) || "null");
+}
 function showSaveStatus(ok){
  const status=by("saveStatus");
  if(status){status.textContent=ok?"已自动保存 · 本浏览器":"保存失败，请保留当前页面并检查浏览器存储空间";status.dataset.state=ok?"saved":"error"}
