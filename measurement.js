@@ -17,7 +17,43 @@ function calculationIssue(){
   }
   return '';
 }
+function readingFields(rowIndex,column,value){
+  const pair=document.createElement('div');pair.className='reading-pair';
+  // A dash marks the missing half so that a partial reading never enters the calculations.
+  const parts=/^(\d+|—)° (\d+|—)′$/.exec(value);
+  const values=parts?parts.slice(1).map(part=>part==='—'?'':part):['',''];
+  const [order,name]=rows[rowIndex];
+  const side=['左Ⅰ','左Ⅱ','右Ⅰ','右Ⅱ'][column];
+  const description=order+'级'+name+' '+side;
+  for(const [i,unit] of ['度','分'].entries()){
+    const field=document.createElement('input');
+    field.type='number';field.inputMode='numeric';field.step='1';field.min='0';field.max=i===0?'359':'59';
+    field.value=values[i];
+    field.setAttribute('aria-label',description+' '+unit);
+    field.oninput=()=>{
+      const hint=el('readingHint');
+      if(field.validity.badInput || (field.value!=='' && (!field.validity.valid || !/^\d+$/.test(field.value)))){
+        field.value=values[i];
+        hint.textContent=description+'的'+unit+'须填写 0–'+field.max+' 的整数。';
+        return;
+      }
+      hint.textContent='';
+      values[i]=field.value;
+      const [degrees,minutes]=values;
+      data.raw[rowIndex][column]=degrees || minutes
+        ? (degrees || '—')+'° '+(minutes?minutes.padStart(2,'0'):'—')+'′' : '';
+      pair.querySelector('small')?.remove();
+      persist();render();
+    };
+    pair.append(field);
+  }
+  if(value && !parts){
+    const old=document.createElement('small');old.textContent='原记录：'+value;pair.append(old);
+  }
+  return pair;
+}
 function load(){
+  el('readingHint').textContent='';
   const demo=el('mode').value==='demo';
   const raw=rows.map(([k,,w])=>{
     const a=Math.asin(k*w/2000)*180/Math.PI;
@@ -28,8 +64,11 @@ function load(){
   for(const id of ['instrument','grating','major','labDate','width','procedurePlan','work','note'])el(id).value=data[id]??'';
   rows.forEach(([k,name,w],i)=>{
     const row=body.insertRow();row.insertCell().textContent=k;row.insertCell().textContent=w?name+' '+w:name;
-    data.raw[i].forEach((v,j)=>{if(!k && j>=2){row.insertCell().textContent='—';return}const field=document.createElement('input');field.value=v;
-      field.setAttribute('aria-label',k+'级'+name+['左 I','左 II','右 I','右 II'][j]);field.oninput=()=>{data.raw[i][j]=field.value;persist();render()};field.onblur=()=>{const angle=parseAngle(field.value);if(Number.isFinite(angle)){field.value=formatDegMin(angle);data.raw[i][j]=field.value;persist();render()}};row.insertCell().append(field)});
+    data.raw[i].forEach((value,column)=>{
+      const cell=row.insertCell();
+      if(!k && column>=2)cell.textContent='—';
+      else cell.append(readingFields(i,column,value));
+    });
     for(let j=0;j<4;j++)row.insertCell().className='computed';
   });
   el('phi').value=displayAngle(data.phi);el('spacing').value=data.spacing||'';el('pick').value=data.pick||'1';render();

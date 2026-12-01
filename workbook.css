@@ -27,7 +27,11 @@
 #dialTools input{max-width:90%;width:230px}
 .dial-fine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .dial-fine button{font-size:14px;padding:5px 2px;color:#e6f5eb;background:#244347;border-color:#58716a}
-#measure td input{width:6.4em}
+#record .reading-pair{display:grid;grid-template-columns:4.8rem 4.1rem;gap:.35rem;align-items:center}
+#record th .reading-pair{font-weight:400;color:#43554e;margin-top:.3rem}
+#measure #record .reading-pair input{width:100%;min-width:0;margin:0;font-variant-numeric:tabular-nums}
+#record .reading-pair small{grid-column:1/-1;white-space:normal;overflow-wrap:anywhere}
+#readingHint:not(:empty){margin:.45rem 0;color:#873e26}
 #measure #entryForm{padding:5px 18px}
 #pasteNotice{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 18px;border-radius:8px;background:#183e33;color:white}
 .paper,.card,.layout>*,#thinking{min-width:0}
