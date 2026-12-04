@@ -68,3 +68,9 @@
  body.report-locked>*{display:none!important}
  body.report-locked::before{content:"请在全部七个环节查看参考答案后，再打印实验报告。";display:block}
 }
+
+#gratingTools{margin:.35rem 0 .8rem}
+.ray-options{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0}
+.ray-options button{background:#203e41;color:#e6f5eb;border-color:#577572;padding:.32em .75em}
+.ray-options button[aria-pressed=true]{background:#d2efac;color:#19362a;border-color:#d2efac;font-weight:700}
+#rayReading{margin:.45em 0;color:#d6e6df;font-size:.94rem}
