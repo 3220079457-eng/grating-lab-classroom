@@ -74,3 +74,11 @@
 .ray-options button{background:#203e41;color:#e6f5eb;border-color:#577572;padding:.32em .75em}
 .ray-options button[aria-pressed=true]{background:#d2efac;color:#19362a;border-color:#d2efac;font-weight:700}
 #rayReading{margin:.45em 0;color:#d6e6df;font-size:.94rem}
+
+.processing-sheet{display:none}
+@media print{
+ .processing-sheet{display:grid;grid-template-rows:auto 1fr 48mm 38mm;align-content:start;height:250mm;break-before:page;break-inside:avoid;page-break-before:always;font:13pt/1.55 "Times New Roman",SimSun,serif}
+ .paper .processing-sheet p{margin:0 0 3mm;color:black;white-space:normal}
+ .paper .processing-sheet .sheet-equation{font-size:15pt;line-height:1.4}
+ .sheet-equation math{font-size:1em;math-style:normal}
+}

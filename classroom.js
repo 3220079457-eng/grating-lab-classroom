@@ -1,7 +1,7 @@
 "use strict";
 const by = id => document.getElementById(id);
 const lessons = [
- {title:"光栅衍射与色散",page:0,ref:"实验目的与光栅方程",steps:["单色平面波沿法线入射，同时照到各条狭缝。","各缝沿法线出射的光程相同，同相叠加形成零级主极大。","正、负一级方向的相邻缝光程差分别为 +λ 和 −λ。它们与零级同时出射。","正入射时 d sin φ = kλ。固定光栅和级次，波长越长，衍射角的绝对值越大。"],q:"在正一级光谱中，哪条谱线离零级最远？",choices:["蓝线 435.8 nm","绿线 546.1 nm","黄线 579.0 nm"],answer:2,hint:"固定光栅常数和级次，比较各波长对应的 sin φ。"},
+ {title:"光栅衍射与色散",page:0,ref:"实验目的与光栅方程",steps:["一束白光沿法线入射到光栅。","各波长的零级都沿法线出射，重合形成白色零级中央像。","正、负一级方向的相邻缝光程差分别为 +λ 和 −λ。它们与零级同时出射。","正入射时 d sin φ = kλ。固定光栅和级次，波长越长，衍射角的绝对值越大。"],q:"在正一级光谱中，哪条谱线离零级最远？",choices:["蓝线 435.8 nm","绿线 546.1 nm","黄线 579.0 nm"],answer:2,hint:"固定光栅常数和级次，比较各波长对应的 sin φ。"},
  {title:"跟随分光计读双游标",page:3,ref:"表 4-1 · 左右角位置",steps:["第 1 步 · 0 级初始位置。白色中央像对准叉丝。Ⅰ 30° 00′，Ⅱ 210° 00′。","第 2 步 · 转向负一级。负一级绿线对准叉丝。Ⅰ 14° 10′，Ⅱ 194° 10′。","第 3 步 · 逆向转过零级，正一级绿线对准叉丝。Ⅰ 45° 50′，Ⅱ 225° 50′。","第 4 步 · 计算并作答。左Ⅰ 14° 10′、右Ⅰ 45° 50′；左Ⅱ 194° 10′、右Ⅱ 225° 50′。分别相减取半并求平均。"],q:"这条绿线的衍射角是多少度、多少分？",answer:"15° 50′",hint:"左右相差 31° 40′，取差值的一半。"},
  {title:"调节狭缝观察黄双线",page:5,ref:"思考题 · 狭缝宽度",steps:["观察 577.0 nm 和 579.0 nm 两条黄线。画面为局部放大示意。","入口狭缝较窄时谱线较细，通光量较小。","逐渐加宽狭缝，谱线变亮，同时线像变宽。","两条线的中心位置保持不变，但宽线像开始重叠。"],q:"黄双线很亮却难以区分。保持级次和光栅不变，先怎样调节？",choices:["适当收窄入口狭缝","继续加宽入口狭缝"],answer:0,hint:"比较两条线中心之间的距离和每条线本身的宽度。"}
 ];
@@ -48,7 +48,7 @@ const mercuryLight=[
  {name:"黄二",nm:579.0,color:"#ffe389"}
 ];
 let rayView="diffraction",wavelengthIndex=0;
-function activeLight(){return mercuryLight[rayView==="diffraction"?1:wavelengthIndex]}
+function activeLight(){return mercuryLight[wavelengthIndex]}
 function firstOrderAngle(light){return Math.asin(light.nm/2000)}
 function syncRayTools(){
  by("gratingTools").hidden=lesson!==0;
@@ -56,7 +56,7 @@ function syncRayTools(){
  for(const button of by("gratingTools").querySelectorAll("[data-view]"))button.setAttribute("aria-pressed",String(button.dataset.view===rayView));
  for(const [i,button] of [...by("wavelengths").children].entries())button.setAttribute("aria-pressed",String(i===wavelengthIndex));
  const light=activeLight(),angle=(firstOrderAngle(light)*180/Math.PI).toFixed(2);
- by("rayReading").textContent=rayView==="diffraction"?"绿光 546.1 nm · 正入射，观察零级和正、负一级。":
+ by("rayReading").textContent=rayView==="diffraction"?"白光正入射 · 白色零级与两侧的正、负一级光谱同时出射。":
    "d = 2000 nm　零级 0°　正一级 +"+angle+"°　负一级 −"+angle+"°";
 }
 for(const button of by("gratingTools").querySelectorAll("[data-view]"))button.onclick=()=>{
@@ -72,12 +72,29 @@ function drawGratingRays(t){
  const start=55,grating=286,axis=160,length=433;
  // The incident plane front reaches every illuminated slit at the same instant.
  const distance=t*(grating-start+length),incoming=Math.min(distance,grating-start);
- for(const y of [axis-10,axis,axis+10])line(start,y,start+incoming,y,light.color,2);
- for(let x=start+incoming;x>start;x-=32)line(x,axis-12,x,axis+12,light.color,1);
+ const whiteBeam=rayView==="diffraction";
+ if(whiteBeam){
+   line(start,axis,start+incoming,axis,"#ffffff",4);
+ }else{
+   for(const y of [axis-10,axis,axis+10])line(start,y,start+incoming,y,light.color,2);
+   for(let x=start+incoming;x>start;x-=32)line(x,axis-12,x,axis+12,light.color,1);
+ }
  for(let y=axis-45;y<=axis+45;y+=10)line(grating,y-3,grating,y+3,"#c6d8d0",4);
- label("平行入射光",start,axis+48);label("光栅",grating-18,axis+79);
+ label(whiteBeam?"入射白光":"平行入射光",start,axis+48);label("光栅",grating-18,axis+79);
  const outgoing=distance-(grating-start);
  if(outgoing<=0)return;
+ if(whiteBeam){
+   line(grating,axis,grating+outgoing,axis,"#ffffff",3);
+   label("零级",740,axis+6,"#ffffff",20);
+   for(const order of [1,-1]){
+     for(const band of mercuryLight){
+       const theta=order*firstOrderAngle(band);
+       line(grating,axis,grating+outgoing*Math.cos(theta),axis-outgoing*Math.sin(theta),band.color,2);
+     }
+     label(order===1?"正一级":"负一级",740,axis-order*length*Math.sin(firstOrderAngle(mercuryLight[1]))+6);
+   }
+   return;
+ }
  // Equal propagation distance along all three directions. For k=0 the outgoing fronts stay parallel to the grating.
  for(const order of [1,0,-1]){
    const theta=order*angle,dx=Math.cos(theta),dy=-Math.sin(theta);
