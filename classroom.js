@@ -152,7 +152,7 @@ function answer(value){
 }
 function select(i){resetDial();stop();lesson=i;progress=0;syncRayTools();const u=lessons[i];
  by("number").textContent="0"+(i+1)+" / 03";by("title").textContent=u.title;by("pageName").textContent=u.ref;
- by("guide").textContent=["实验目标：用汞灯、光栅和分光计测出衍射角与波长的关系。先播放衍射演示，再切换到色散，逐一比较不同波长。","本演示取角读数增加的方向为正。负一级记入表 4-1 的左Ⅰ、左Ⅱ，正一级记入右Ⅰ、右Ⅱ。Ⅰ、Ⅱ为两个游标。","教材思考：狭缝太宽与太窄时，各会出现什么现象？尝试兼顾谱线亮度与两线的可辨程度。"][i];
+ by("guide").textContent=["实验目标：用汞灯、光栅和分光计测出衍射角与波长的关系。先播放「色散」演示，再切换到「衍射」，逐一比较不同波长。","本演示取角读数增加的方向为正。负一级记入表 4-1 的左Ⅰ、左Ⅱ，正一级记入右Ⅰ、右Ⅱ。Ⅰ、Ⅱ为两个游标。","教材思考：狭缝太宽与太窄时，各会出现什么现象？尝试兼顾谱线亮度与两线的可辨程度。"][i];
  by("question").textContent=u.q;by("answers").replaceChildren();by("feedback").textContent=draft.attempts[i].length?"上次作答："+draft.attempts[i].at(-1).value:"";
  for(const [j,b] of [...by("lessons").children].entries())b.classList.toggle("active",i===j);
  if(u.choices){u.choices.forEach((c,j)=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>answer(j);by("answers").append(b)})}
