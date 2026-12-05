@@ -93,9 +93,17 @@
 .extension-import{margin:.6rem 0;color:#c3d8ce;font-size:.9rem}.extension-import input{color:#19392d}.extension-import label{margin:.45rem 0}
 .extension-playback{border-top:1px solid #466265;padding-top:12px}.extension-playback button{background:#ceec9e;color:#19392d;border-color:#ceec9e}
 .extension-playback progress{width:min(170px,32vw);accent-color:#b6d889}.extension-playback span{font-variant-numeric:tabular-nums}
+#imagingPanel .extension-playback{border:0;padding:0;margin:.6rem 0 1rem}
+.imaging-path{margin:0 0 10px;padding:12px clamp(10px,2vw,20px);border:1px solid #4e716a;border-radius:10px;background:#102b2f}
+.imaging-path figcaption{display:flex;align-items:baseline;gap:1em;color:#eff7ef;font-weight:650}
+#imagingPhase{font-size:.9rem;color:#ffda84}.imaging-path svg{display:block;width:100%;height:auto;max-height:260px}
+.imaging-path svg text{fill:#dcebe3;font:14px system-ui,sans-serif}
+.imaging-path .optical-labels text{font-size:16px}.traced-point{fill:#ffda84;stroke:#3f3523;stroke-width:.8}
+.imaging-path #formationCaption{font-size:.95rem;min-height:1.7em;margin:.35rem 0 0;color:#d6e7dc}
 .extension-notes a{display:inline-block;margin:0 1rem .25rem 0;text-decoration:underline}
 .extension-discussion label{margin:0;font-size:1.15rem}.extension-discussion textarea{width:100%;max-width:none}
 @media(max-width:580px){
+ .imaging-path svg text{font-size:18px}.imaging-path .optical-labels text{font-size:19px}
  .extension-optics{grid-template-columns:1fr}
  .extension-optics figure:first-child{display:flex;align-items:center;justify-content:space-between}
  .extension-optics figure:first-child svg{width:112px;height:105px;margin-right:12px}
