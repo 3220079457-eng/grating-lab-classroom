@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Cpath d='M6 12q5 -5 10 0t10 0M6 19q5 -5 10 0t10 0' stroke='%23c6f894' fill='none' stroke-width='3'/%3E%3C/svg%3E"><title>光栅实验室 · 衍射光栅及其特性</title><meta name="description" content="大学物理实验四：用动画预习分光计读数，填写实测表，提交和批改报告。"><link rel="stylesheet" href="classroom.css?v=20261201-lab"><link rel="stylesheet" href="workbook.css?v=20261205-imaging-path"></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Cpath d='M6 12q5 -5 10 0t10 0M6 19q5 -5 10 0t10 0' stroke='%23c6f894' fill='none' stroke-width='3'/%3E%3C/svg%3E"><title>光栅实验室 · 衍射光栅及其特性</title><meta name="description" content="大学物理实验四：用动画预习分光计读数，填写实测表，提交和批改报告。"><link rel="stylesheet" href="classroom.css?v=20261201-lab"><link rel="stylesheet" href="workbook.css?v=20261205-image-orders"></head><body>
 <header><a class="brand" href="#learn"><b>≋</b> 光栅实验室</a><nav><a href="#shelf">实验书架</a><a href="#teacher">教师批改</a><button id="logout" hidden>退出课堂</button></nav></header>
 <nav id="journey" aria-label="实验环节" hidden></nav><main><section id="shelf"><div class="desk"><iframe title="实验册封面展示" src="book/" inert tabindex="-1"></iframe><a class="cover-link" href="#learn" aria-label="进入衍射光栅及其特性"><span>打开实验四 · 衍射光栅及其特性 →</span></a></div><aside><small>大学物理实验 · 下册</small><h2>本学期实验</h2><ol id="catalog"></ol></aside></section><div class="mast"><div><small>大学物理实验　/　实验四</small><h1>衍射光栅及其特性</h1></div><div><span id="who"></span><p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
 <div id="draftTools"><button type="button" id="backupDraft">备份草稿</button> <button type="button" id="restoreDraft">恢复草稿</button>
@@ -64,53 +64,33 @@
       </div>
     </section>
     <section id="imagingPanel" hidden aria-labelledby="imagingTitle">
-      <h3 id="imagingTitle">一幅图像通过光栅，会在哪里成像？</h3>
-      <div id="imagingScene">
-        <figure class="imaging-path">
-          <figcaption>成像光路 <span id="imagingPhase" role="status"></span></figcaption>
-          <svg viewBox="0 0 486 226" role="img" aria-labelledby="pathTitle pathDesc">
-            <title id="pathTitle">一个物点在五个衍射级中的成像光路</title>
-            <desc id="pathDesc">沿光的传播方向从左往右看。一个物点发出的光经第一片透镜准直，在光栅处分成五束，每束经第二片透镜聚到后焦面上的一个像点。</desc>
-            <path d="M18 112H445" class="ext-cross"/>
-            <g id="formationRays" fill="none" stroke-linecap="round"></g>
-            <g fill="#75bbcc" fill-opacity=".22" stroke="#8dcad5" stroke-width="1.4">
-              <path d="M130 69Q143 112 130 155Q117 112 130 69Z"/>
-              <path d="M330 23Q344 112 330 201Q316 112 330 23Z"/>
-            </g>
-            <path d="M30 81V143M430 30V194" stroke="#8aa59d" stroke-width="1.5"/>
-            <g stroke="#b1dbbe"><path d="M230 66V158"/><path d="M230 66V158" stroke-width="8" stroke-dasharray="2 5"/></g>
-            <g id="formationPoints"></g>
-            <g class="optical-labels" text-anchor="middle">
-              <text x="30" y="218">物面</text><text x="130" y="218">准直透镜</text>
-              <text x="230" y="218">光栅</text><text x="330" y="218">成像透镜</text><text x="432" y="218">后焦面</text>
-            </g>
-          </svg>
-          <p id="formationCaption"></p>
-        </figure>
-        <div class="extension-optics">
-        <figure><figcaption>物面正视图 · 金点标出物点</figcaption>
-          <svg viewBox="0 0 180 176" role="img" aria-label="带方向的输入图像">
-            <defs><g id="extMotif"></g></defs>
-            <rect x="42" y="40" width="96" height="96" rx="6" fill="#091e22" stroke="#507168"/>
-            <g transform="translate(90 88) scale(1.2)"><use href="#extMotif"/><circle id="motifPoint" r="3" class="traced-point"/></g>
-          </svg></figure>
-        <figure><figcaption>透镜焦平面 · 五个衍射级同时成像</figcaption>
-          <svg viewBox="0 0 350 224" role="img" aria-label="零级及正负一、二级各有一幅同向图像">
-            <defs><clipPath id="formationAperture"><circle id="formationRadius" r="48"/></clipPath></defs>
-            <path d="M9 112H341M175 9V215" class="ext-cross"/><g id="imageOrders"></g>
-          </svg>
-        </figure>
-        </div>
-      </div>
-      <p id="imagingCaption" class="extension-caption"></p>
+      <h3 id="imagingTitle">一幅图像通过光栅后会怎样？</h3>
+      <figure id="imagingScene" class="image-orders-scene">
+        <svg viewBox="0 0 464 334" role="img" aria-labelledby="imageOrdersTitle imageOrdersDesc">
+          <title id="imageOrdersTitle">一幅图像经过光栅，分为五幅明暗不同的图像</title>
+          <desc id="imageOrdersDesc">左边是输入图像，中间是光栅。右边从上到下为正二级、正一级、零级、负一级、负二级。五幅图像的形状、大小和朝向相同。</desc>
+          <defs>
+            <g id="extMotif"></g>
+            <pattern id="imageGratingLines" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 0V6" stroke="#a4ceb7" stroke-width="2"/></pattern>
+          </defs>
+          <g class="image-column-titles" text-anchor="middle">
+            <text x="63" y="27">输入图像</text><text x="200" y="27">光栅</text><text x="354" y="27">各级图像</text>
+          </g>
+          <path d="M101 181H166m-6-4 6 4-6 4" fill="none" stroke="#668c83" stroke-width="1.5"/>
+          <g id="inputImage" transform="translate(63 181)"><use href="#extMotif"/></g>
+          <g id="imageOrders"></g>
+          <rect x="188" y="130" width="24" height="102" rx="2" fill="#143138" stroke="#92b5a7"/>
+          <rect x="191" y="133" width="18" height="96" fill="url(#imageGratingLines)"/>
+          <g id="imageOrderLabels"></g>
+        </svg>
+        <figcaption id="imagingCaption">本示意中，零级最亮，正、负一级次之，正、负二级较暗。</figcaption>
+      </figure>
       <div class="extension-settings">
         <label>输入图案<select id="imagePreset"><option value="arrow">转弯箭头</option><option value="flag">旗帜</option><option value="local" id="localImageOption" hidden>我的图片</option></select></label>
-        <label>图像转角 <output id="imageAngleValue" for="imageAngle"></output><input id="imageAngle" type="range" min="-90" max="90" step="1" value="0"></label>
-        <label>光栅周期 <output id="imagePitchValue" for="imagePitch"></output><input id="imagePitch" type="range" min="9" max="15" step=".1" value="12"></label>
       </div>
       <details class="extension-import"><summary>试用自己的图片</summary>
         <label>选择本机图片（JPG、PNG 或 WebP）<input type="file" id="extensionImage" accept="image/jpeg,image/png,image/webp"></label>
-        <span id="extensionImageStatus" role="status">图片按亮度转成单色，只在当前页面显示。</span>
+        <span id="extensionImageStatus" role="status">图片只在当前页面显示。</span>
       </details>
     </section>
     <div class="extension-playback" id="extensionPlayback">
@@ -126,18 +106,16 @@
       <details><summary>查阅光栅方程</summary><p>沿缝隙方向，出射光保留入射光的方向分量。沿垂直于缝隙的方向，第 m 级在入射方向分量上增加 mλ/d。本演示取 λ = 532 nm，d = 12 μm。</p><a href="https://www.newport.com/medias/sys_master/npresources/h30/h1b/9954522529822/MKS%20Diffraction%20Grating%20Handbook/MKS-Diffraction-Grating-Handbook.pdf#page=22" target="_blank" rel="noopener">MKS《衍射光栅手册》· 光栅方程 ↗</a></details>
     </div>
     <div id="imagingNotes" hidden><h3>从导航箭头到 AR 眼镜</h3>
-      <p>把单色图像放在准直透镜的前焦面，一个物点就对应一个平行光方向。经过光栅，同一物点在每个衍射级都贡献一个像点。各物点同时发光，每一级都能拼出完整图像。两片等焦距透镜使实像相对物面转过 180°，各级彼此同向。</p>
-      <p>光路图取沿光栅周期方向的截面。后焦面上从下到上，对应正视图中从左到右。金点标出正在追踪的同一处细节。</p>
+      <p>光栅把图像光分到不同方向，所以在不同衍射级都能辨认出同一个图案。图中用亮度表示各级分到的光强，实际分配取决于光栅的衍射效率。</p>
       <p>AR 波导也利用光栅改变图像光的传播方向。耦入光栅把光送进波导，耦出光栅把光引向眼睛。实际眼镜可把出瞳扩展到多个位置，让眼睛稍微移动仍能看见画面。</p>
-      <details><summary>查看模型与研究资料</summary><p>演示取波长 λ = 532 nm、焦距 f = 100 mm。在近轴条件下，相邻像中心的距离约为 fλ/d。图中显示中央五级，亮度仅作示意。</p>
+      <details><summary>研究资料</summary>
         <a href="https://www.ece.uprm.edu/crc/crc2002/papers/Font_Carlos.pdf" target="_blank" rel="noopener">波多黎各大学 · 光栅多像实验 ↗</a>
-        <a href="https://web.mit.edu/2.710/Fall06/2.710-wk15-a-sl.pdf#page=7" target="_blank" rel="noopener">MIT 光学课程 · 双透镜成像 ↗</a>
         <a href="https://pubmed.ncbi.nlm.nih.gov/39415000/" target="_blank" rel="noopener">Scientific Reports · AR 波导的耦合与扩瞳设计 ↗</a>
       </details>
     </div>
   </div>
   <div class="card extension-discussion"><label for="extensionDiscussion"><strong>扩展分析与讨论（选填）</strong></label>
-    <p id="extensionPrompt">转动光栅和改变入射方向时，各级中心如何移动？改变光栅周期后，各级图像的方向和间距分别怎样变化？</p>
+    <p id="extensionPrompt">转动光栅和改变入射方向时，各级中心如何移动？比较同一幅图像的零级、一级和二级，图案和亮度分别有什么变化？</p>
     <textarea id="extensionDiscussion" rows="4" aria-describedby="extensionPrompt" placeholder="写下你的观察。填写后随报告导出，留空则省略本节。"></textarea>
   </div>
 </section>
@@ -152,7 +130,7 @@
   </div>
   <div><p>（2）求光栅常数 <i>d</i>（0.5 分）</p><p class="sheet-equation"><i>d</i> · sin <i>φ</i> = <i>kλ</i></p></div>
   <div><p>（3）计算分辨本领（0.5 分）</p><p class="sheet-equation"><i>N</i> = <i>l</i> / <i>d</i></p><p class="sheet-equation"><i>R</i> = <i>kN</i></p></div>
-</section></template><footer>大学物理实验 · 光学实验室</footer><dialog id="login"><form><h2>进入光栅实验室</h2><label>姓名<input name="student" required maxlength="50"></label><label>学号<input name="number" required maxlength="50"></label><label>课堂密码<input name="password" type="password" required></label><p role="status"></p><button>进入实验</button> <button type="button" id="cancelLogin">返回书架</button></form></dialog><script src="course-config.js?v=20261201-lab"></script><script src="dial.js?v=20261201-lab"></script><script src="classroom.js?v=20261204-tab-names"></script><script src="grating-data.js?v=20261201-lab"></script><script src="validation.js?v=20261204-orders"></script><script src="reports.js?v=20261204-extension"></script><script src="preparation.js?v=20261201-lab"></script><script src="measurement.js?v=20261201-reference"></script><script src="workbook.js?v=20261204-extension"></script><script src="extension.js?v=20261205-imaging-path"></script><script src="journey.js?v=20261204-extension"></script><script src="draft-backup.js?v=20261204-extension"></script></body></html>
+</section></template><footer>大学物理实验 · 光学实验室</footer><dialog id="login"><form><h2>进入光栅实验室</h2><label>姓名<input name="student" required maxlength="50"></label><label>学号<input name="number" required maxlength="50"></label><label>课堂密码<input name="password" type="password" required></label><p role="status"></p><button>进入实验</button> <button type="button" id="cancelLogin">返回书架</button></form></dialog><script src="course-config.js?v=20261201-lab"></script><script src="dial.js?v=20261201-lab"></script><script src="classroom.js?v=20261204-tab-names"></script><script src="grating-data.js?v=20261201-lab"></script><script src="validation.js?v=20261204-orders"></script><script src="reports.js?v=20261204-extension"></script><script src="preparation.js?v=20261201-lab"></script><script src="measurement.js?v=20261201-reference"></script><script src="workbook.js?v=20261204-extension"></script><script src="extension.js?v=20261205-image-orders"></script><script src="journey.js?v=20261204-extension"></script><script src="draft-backup.js?v=20261204-extension"></script></body></html>
 
 
 
