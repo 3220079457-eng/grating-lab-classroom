@@ -23,10 +23,11 @@ thoughtPrompts.forEach((prompt,i)=>{
 });
 function currentReport(){
  const m=measurementForDisplay(readMeasurements());
- return {format:"grating-report-1",id:draft.id,version:draft.version+1,student:draft.student.trim(),responses:draft.responses||{},identity:draft.identity||{},sketch:draft.sketch||"",discussion:draft.analysis,figure:draft.figure,attempts:draft.attempts,prepChecks:draft.prepChecks||{},measurement:m,reflections:draft.reflections||{},submitted:new Date().toISOString()};
+ const extensionDiscussion=draft.extensionDiscussion?.trim();
+ return {format:"grating-report-1",id:draft.id,version:draft.version+1,student:draft.student.trim(),responses:draft.responses||{},identity:draft.identity||{},sketch:draft.sketch||"",discussion:draft.analysis,...(extensionDiscussion ? {extensionDiscussion} : {}),figure:draft.figure,attempts:draft.attempts,prepChecks:draft.prepChecks||{},measurement:m,reflections:draft.reflections||{},submitted:new Date().toISOString()};
 }
 by("submit").onclick=()=>{try{const report=currentReport();download(report,report.student+"-光栅报告-v"+report.version+".json");draft.version=report.version;save();by("submitStatus").textContent="已生成第 "+report.version+" 版作业，请通过课程约定渠道发给教师。"}catch(e){by("submitStatus").textContent=e.message}};
-function validReport(r){return r?.format==="grating-report-1"&&typeof r.id==="string"&&Number.isInteger(r.version)&&r.version>0&&typeof r.student==="string"&&typeof r.discussion==="string"&&r.measurement?.raw?.length===9&&r.measurement.raw.every(row=>Array.isArray(row)&&row.length===4&&row.every(v=>typeof v==="string"))&&Array.isArray(r.attempts)&&r.attempts.length===3&&r.attempts.every(a=>Array.isArray(a)&&a.every(x=>typeof x?.value==="string"&&typeof x.ok==="boolean"))&&(!r.figure||/^data:image\/jpeg;base64,[\w+/=]+$/.test(r.figure))}
+function validReport(r){return r?.format==="grating-report-1"&&typeof r.id==="string"&&Number.isInteger(r.version)&&r.version>0&&typeof r.student==="string"&&typeof r.discussion==="string"&&(r.extensionDiscussion==null||typeof r.extensionDiscussion==="string")&&r.measurement?.raw?.length===9&&r.measurement.raw.every(row=>Array.isArray(row)&&row.length===4&&row.every(v=>typeof v==="string"))&&Array.isArray(r.attempts)&&r.attempts.length===3&&r.attempts.every(a=>Array.isArray(a)&&a.every(x=>typeof x?.value==="string"&&typeof x.ok==="boolean"))&&(!r.figure||/^data:image\/jpeg;base64,[\w+/=]+$/.test(r.figure))}
 async function loadFile(input){const f=input.files[0];if(!f||f.size>6e6)throw Error("请选择小于 6 MB 的课堂作业文件。");try{return JSON.parse(await f.text())}catch{throw Error("文件格式无法识别，请选择本平台导出的 JSON 文件。")}}
 let incoming=null;
 by("incoming").onchange=async e=>{incoming=null;by("grading").hidden=true;try{
@@ -49,6 +50,7 @@ by("incoming").onchange=async e=>{incoming=null;by("grading").hidden=true;try{
  r.measurement=measurementForDisplay(r.measurement);
  wrap.append(reportTable(r.measurement));
  writeText(panel,"h3","数据处理与观察");const chart=document.createElement("div");panel.append(chart);drawDispersion(chart,rows.map((_,i)=>measuredLine(r.measurement,i)).filter(Boolean));gratingSummary(r.measurement).forEach(s=>writeText(panel,"p",s));if(r.measurement.procedurePlan){writeText(panel,"strong","测量方案与注意事项");writeText(panel,"p",r.measurement.procedurePlan)}writeText(panel,"p",r.measurement.work||"");writeText(panel,"p",r.measurement.note||"");writeText(panel,"h3","教材思考题");thoughtPrompts.forEach((prompt,i)=>{writeText(panel,"strong",prompt);writeText(panel,"p",r.reflections?.[i]||"未作答")});writeText(panel,"h3","分析与讨论");writeText(panel,"p",r.discussion);
+ if(r.extensionDiscussion?.trim()){writeText(panel,"h3","扩展分析与讨论");writeText(panel,"p",r.extensionDiscussion)}
  if(r.figure){const img=document.createElement("img");img.src=r.figure;img.alt="学生光路图或推导";panel.append(img)}
  by("score").value=by("comment").value="";
  }catch(err){by("teacherMessage").textContent=err.message}};

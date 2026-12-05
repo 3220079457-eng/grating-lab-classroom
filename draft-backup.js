@@ -23,6 +23,9 @@
       Number.isSafeInteger(d.version) && d.version >= 0 &&
       isText(d.student) && isObject(d.identity) && isText(d.identity.number) &&
       isText(d.analysis) && (d.materialText == null || isText(d.materialText)) &&
+      (d.extensionDiscussion == null || isText(d.extensionDiscussion)) &&
+      (d.extensionWatched == null || (isObject(d.extensionWatched) && Object.entries(d.extensionWatched).every(
+        ([key, seconds]) => Object.hasOwn(extensionLab.names, key) && Number.isInteger(seconds) && seconds >= 0 && seconds <= extensionLab.duration))) &&
       Array.isArray(d.attempts) && d.attempts.length === lessons.length && d.attempts.every(isHistory) &&
       indexedValues(d.responses, answers => Array.isArray(answers) && answers.every(v => v === null || isText(v))) &&
       (d.referenceViews == null || (isObject(d.referenceViews) && Object.entries(d.referenceViews).every(([id,v])=>/^[0-6]$/.test(id) && v===true))) &&

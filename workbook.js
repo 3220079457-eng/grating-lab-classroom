@@ -169,6 +169,7 @@ function previewReport(){
  paper.append(el("h2","思考题"));
  thoughtPrompts.forEach((q,i)=>paper.append(el("strong",q),el("p",report.reflections[i]||"—")));
  paper.append(el("h2","分析与讨论"),el("p",report.discussion||"—"));renderSketch(paper,report.figure);
+ if(report.extensionDiscussion)paper.append(el("h2","扩展分析与讨论"),el("p",report.extensionDiscussion));
  paper.append(by("processingTemplate").content.cloneNode(true),rawDataSheet());
  by("report").querySelector(".paper")?.remove();
  by("report").append(paper);

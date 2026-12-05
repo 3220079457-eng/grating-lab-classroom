@@ -1,7 +1,7 @@
 "use strict";
-const stageNames=["实验目的","实验仪器","实验步骤与注意事项","实验原理","仿真与自测","实测记录（表4-1）","导出实验报告"];
+const stageNames=["实验目的","实验仪器","实验步骤与注意事项","实验原理","仿真与自测","实测记录（表4-1）","导出实验报告","扩展"];
 // These IDs also index stored answers and reports. Only their classroom order changes.
-const journeyOrder=[0,1,3,2,4,5,6];
+const journeyOrder=[0,1,3,2,4,5,7,6];
 const stepHash=id=>"#step-"+(journeyOrder.indexOf(id)+1);
 draft.responses ??= {};
 // Older drafts stored the three observations together in the first field.
@@ -87,14 +87,23 @@ const printProgress=el("p");printProgress.id="printProgress";
 printButton.setAttribute("aria-describedby","printProgress");
 outputs.append(action("预览报告",()=>previewReport().scrollIntoView({block:"start"})),printButton,submitted,printProgress);
 function updatePrintGate(){
- const missing=journeyOrder.filter(id=>draft.referenceViews?.[id]!==true);
- printButton.disabled=missing.length>0;
+ const referenceStages=journeyOrder.filter(id=>id!==7);
+ const missing=referenceStages.filter(id=>draft.referenceViews?.[id]!==true);
+ const pendingDemos=Object.keys(extensionLab.names).filter(key=>!extensionLab.completed(key));
+ printButton.disabled=missing.length>0||pendingDemos.length>0;
  document.body.classList.toggle("report-locked",!by("report").hidden&&printButton.disabled);
  printProgress.replaceChildren();
- if(!missing.length){printProgress.textContent="已查看全部 7 个环节的参考答案，可以导出 PDF。";return true}
- printProgress.append("已查看 "+(7-missing.length)+" / 7 个环节的参考答案。导出 PDF 前还需查看：");
+ printProgress.append("参考答案已查看 "+(referenceStages.length-missing.length)+" / "+referenceStages.length+" 个环节，扩展演示已看完 "+(2-pendingDemos.length)+" / 2 段。");
+ if(!printButton.disabled){printProgress.append("可以打印或导出 PDF。");return true}
+ if(missing.length)printProgress.append("还需查看参考答案：");
  for(const id of missing){
    const link=el("a",(journeyOrder.indexOf(id)+1)+" "+stageNames[id]);link.href=stepHash(id);
+   printProgress.append(" ",link);
+ }
+ if(pendingDemos.length)printProgress.append("还需看完：");
+ for(const key of pendingDemos){
+   const link=el("a",extensionLab.names[key]);link.href=stepHash(7);
+   link.onclick=()=>extensionLab.select(key);
    printProgress.append(" ",link);
  }
  return false;
@@ -111,19 +120,20 @@ by("mode").addEventListener("change",()=>{if(stage===5)updateReferenceGate()});
 const studentPage=()=>location.hash!=="#teacher"&&location.hash!=="#shelf"&&!!location.hash;
 function route(){
  stop();
+ extensionLab.pause();
  const shelf=!location.hash||location.hash==="#shelf",teacher=location.hash==="#teacher",active=studentPage()&&!!profile;
  by("shelf").hidden=!(shelf||(!profile&&!teacher));by("teacher").hidden=!teacher;
  document.querySelector(".mast").hidden=!active;nav.hidden=advance.hidden=!active;
- by("logout").hidden=!profile;by("learn").hidden=by("measure").hidden=by("report").hidden=true;
+ by("logout").hidden=!profile;by("learn").hidden=by("measure").hidden=by("report").hidden=by("extension").hidden=true;
  if(!active){updatePrintGate();if(studentPage()&&!by("login").open)by("login").showModal();return}
- const hash=location.hash.slice(1),requested=/^step-[1-7]$/.test(hash)?journeyOrder[Number(hash.slice(5))-1]:({learn:draft.lastStage??0,report:6,sim:4,quiz:4,data:5,review:6})[hash]??0;
+ const hash=location.hash.slice(1),requested=/^step-[1-8]$/.test(hash)?journeyOrder[Number(hash.slice(5))-1]:({learn:draft.lastStage??0,report:6,sim:4,quiz:4,data:5,review:6})[hash]??0;
  stage=requested;draft.lastStage=stage;save();history.replaceState(null,"",stepHash(stage));
  by("who").textContent=profile.student+" · "+profile.number;
- by("learn").hidden=stage===6;by("measure").hidden=stage!==5;by("report").hidden=stage!==6;
- const visiblePanels=[[0],[1],[],[2,3],[4],[],[]][stage];prepPanels.forEach((panel,i)=>panel.hidden=!visiblePanels.includes(i));
+ by("learn").hidden=stage>=6;by("measure").hidden=stage!==5;by("report").hidden=stage!==6;by("extension").hidden=stage!==7;
+ const visiblePanels=[[0],[1],[],[2,3],[4],[],[],[]][stage];prepPanels.forEach((panel,i)=>panel.hidden=!visiblePanels.includes(i));
  by("materials").hidden=stage>3;written();
  if(stage===5)by("measure").append(form);else by("learn").prepend(form);
- form.hidden=stage===6;updateReferenceGate();updatePrintGate();refresh();if(stage===6)previewReport();
+ form.hidden=stage>=6;updateReferenceGate();updatePrintGate();refresh();if(stage===6)previewReport();
  window.scrollTo(0,0);
 }
 by("continue").onclick=()=>{const next=journeyOrder[journeyOrder.indexOf(stage)+1];if(next!==undefined)location.hash=stepHash(next)};
@@ -167,7 +177,7 @@ by("lessons").addEventListener("click",()=>{toolsBox.hidden=lesson!==1;dialCanva
 
 let pasteNoticeTimer;
 function discouragePaste(event){
- if(!event.target.matches("#entryForm textarea,#thinking textarea,#analysis,#measure textarea,#measure input:not([type=file]),#answers input"))return;
+ if(!event.target.matches("#entryForm textarea,#thinking textarea,#analysis,#extensionDiscussion,#measure textarea,#measure input:not([type=file]),#answers input"))return;
  if(event.type==="keydown"&&!(event.key.toLowerCase()==="v"&&(event.ctrlKey||event.metaKey)))return;
  event.preventDefault();
  const status=by("pasteNotice");status.textContent="请用自己的话手动输入，暂不支持直接粘贴";status.hidden=false;

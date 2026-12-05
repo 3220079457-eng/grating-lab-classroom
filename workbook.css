@@ -66,7 +66,7 @@
 #printProgress a{display:inline-block;margin-right:.5em;text-decoration:underline}
 @media print{
  body.report-locked>*{display:none!important}
- body.report-locked::before{content:"请在全部七个环节查看参考答案后，再打印实验报告。";display:block}
+ body.report-locked::before{content:"请先查看全部参考答案并看完第 7 环节的两段扩展演示，再打印实验报告。";display:block}
 }
 
 #gratingTools{margin:.35rem 0 .8rem}
@@ -76,6 +76,33 @@
 #rayReading{margin:.45em 0;color:#d6e6df;font-size:.94rem}
 
 .processing-sheet{display:none}
+.extension-nav,.extension-playback{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.extension-nav{margin:0 0 1rem}.extension-nav button{background:#edf2e8;color:#245446;border-color:#b5c7b7}
+.extension-nav button[aria-pressed=true]{background:#245e4f;color:white;border-color:#245e4f}
+#extensionCount{margin-left:auto;color:#415e53;font-size:.94rem}
+.extension-stage{padding:clamp(16px,3vw,32px)}.extension-stage h3{font-size:clamp(1.2rem,2.5vw,1.75rem)}
+.extension-optics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;scroll-margin-top:65px}
+.extension-optics figure{margin:0;overflow:hidden;background:#0d252a;border:1px solid #365056;border-radius:10px}
+.extension-optics figcaption{padding:8px 12px 0;font-size:.87rem;color:#c3d8ce}
+.extension-optics svg{width:100%;height:clamp(165px,21vw,260px);display:block}
+.extension-optics svg text{fill:#dcebe3;font:13px system-ui,sans-serif}.ext-cross{stroke:#355356;stroke-dasharray:3 5;fill:none}
+.extension-settings{display:flex;flex-wrap:wrap;align-items:start;gap:12px 28px;margin:.9rem 0}
+.extension-settings label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem .7rem;flex:1 1 140px;margin:0;color:#dcebe3}
+.extension-settings input,.extension-settings select{grid-column:1/-1;width:100%;margin:0}
+.extension-settings output{color:#ffdc8c;font-variant-numeric:tabular-nums}.extension-settings select{padding:3px 6px}
+.extension-import{margin:.6rem 0;color:#c3d8ce;font-size:.9rem}.extension-import input{color:#19392d}.extension-import label{margin:.45rem 0}
+.extension-playback{border-top:1px solid #466265;padding-top:12px}.extension-playback button{background:#ceec9e;color:#19392d;border-color:#ceec9e}
+.extension-playback progress{width:min(170px,32vw);accent-color:#b6d889}.extension-playback span{font-variant-numeric:tabular-nums}
+.extension-notes a{display:inline-block;margin:0 1rem .25rem 0;text-decoration:underline}
+.extension-discussion label{margin:0;font-size:1.15rem}.extension-discussion textarea{width:100%;max-width:none}
+@media(max-width:580px){
+ .extension-optics{grid-template-columns:1fr}
+ .extension-optics figure:first-child{display:flex;align-items:center;justify-content:space-between}
+ .extension-optics figure:first-child svg{width:112px;height:105px;margin-right:12px}
+ .extension-optics figure:last-child svg{height:auto;max-height:201px}
+ .extension-settings{gap:10px}.extension-settings label{font-size:.91rem}
+ #extensionCount{margin-left:0}.extension-optics figcaption{padding:6px 9px}
+}
 @media print{
  .processing-sheet{display:grid;grid-template-rows:auto 1fr 48mm 38mm;align-content:start;height:250mm;break-before:page;break-inside:avoid;page-break-before:always;font:13pt/1.55 "Times New Roman",SimSun,serif}
  .paper .processing-sheet p{margin:0 0 3mm;color:black;white-space:normal}
