@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Cpath d='M6 12q5 -5 10 0t10 0M6 19q5 -5 10 0t10 0' stroke='%23c6f894' fill='none' stroke-width='3'/%3E%3C/svg%3E"><title>光栅实验室 · 衍射光栅及其特性</title><meta name="description" content="大学物理实验四：用动画预习分光计读数，填写实测表，提交和批改报告。"><link rel="stylesheet" href="classroom.css?v=20261201-lab"><link rel="stylesheet" href="workbook.css?v=20261205-image-orders"></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Cpath d='M6 12q5 -5 10 0t10 0M6 19q5 -5 10 0t10 0' stroke='%23c6f894' fill='none' stroke-width='3'/%3E%3C/svg%3E"><title>光栅实验室 · 衍射光栅及其特性</title><meta name="description" content="大学物理实验四：用动画预习分光计读数，填写实测表，提交和批改报告。"><link rel="stylesheet" href="classroom.css?v=20261207-instruments"><link rel="stylesheet" href="workbook.css?v=20261205-image-orders"></head><body>
 <header><a class="brand" href="#learn"><b>≋</b> 光栅实验室</a><nav><a href="#shelf">实验书架</a><a href="#teacher">教师批改</a><button id="logout" hidden>退出课堂</button></nav></header>
 <nav id="journey" aria-label="实验环节" hidden></nav><main><section id="shelf"><div class="desk"><iframe title="实验册封面展示" src="book/" inert tabindex="-1"></iframe><a class="cover-link" href="#learn" aria-label="进入衍射光栅及其特性"><span>打开实验四 · 衍射光栅及其特性 →</span></a></div><aside><small>大学物理实验 · 下册</small><h2>本学期实验</h2><ol id="catalog"></ol></aside></section><div class="mast"><div><small>大学物理实验　/　实验四</small><h1>衍射光栅及其特性</h1></div><div><span id="who"></span><p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
 <div id="draftTools"><button type="button" id="backupDraft">备份草稿</button> <button type="button" id="restoreDraft">恢复草稿</button>
@@ -11,10 +11,31 @@
 <dt>平面镜</dt><dd>用于光学调节。观察反射回来的像，检查望远镜的自准直状态与载物台调整。</dd>
 <dt>汞灯</dt><dd>提供已知波长的线光谱。用同一种颜色、同一级次在中央像两侧配对读数。</dd>
 <dt>刻度尺</dt><dd>测量沿光栅周期方向的有效受照宽度 L。结合光栅常数 d，估算参与衍射的刻线数 N。</dd></dl><div class="apparatus-gallery" aria-label="实验仪器实物与样品图">
-  <figure><a href="instruments/bench.jpg" target="_blank" rel="noopener"><img src="instruments/bench.jpg" alt="分光计整机及右侧带护罩的光源，望远镜、载物台、平行光管自左向右排列" loading="lazy" width="762" height="361"></a><figcaption><strong>分光计与配套光源</strong><p>从左到右找出望远镜、圆形载物台和平行光管。右端灯罩的出光窗对准狭缝；本实验使用汞灯提供已知波长的谱线。</p><small><a href="https://pec.hrbeu.edu.cn/_upload/article/files/db/4f/4de73a9d4969bab98d83a0faf696/a3a04a15-80a7-44cb-804c-0766b618496d.pdf#page=3" target="_blank" rel="noopener">哈尔滨工程大学 · 分光计实验讲义，第 3 页</a></small></figcaption></figure>
-  <figure><a href="instruments/gratings.jpg" target="_blank" rel="noopener"><img src="instruments/gratings.jpg" alt="多种光栅样品，其中标注平面全息光栅、透射光栅和透射光栅分光片" loading="lazy" width="573" height="189"></a><figcaption><strong>光栅样品</strong><p>图中分别标出了平面全息光栅和透射光栅。课堂使用透射式光栅，装夹时拿边缘，并核对实物的光栅编号。</p><small><a href="https://files.gu-optics.com/ProductManual/联合光科-简版选型手册3.1-电子目录.pdf#page=9" target="_blank" rel="noopener">联合光科 · 产品选型手册，第 9 页</a></small></figcaption></figure>
-  <figure><a href="instruments/mirror.jpg" target="_blank" rel="noopener"><img src="instruments/mirror.jpg" alt="平面反射镜竖立在分光计载物台上" loading="lazy" width="460" height="549"></a><figcaption><strong>平面反射镜</strong><p>镜面竖立在台面中央。调节时通过望远镜观察镜面反射回来的十字像。</p><small><a href="https://phylab.czjtu.edu.cn/__local/B/59/EB/29D1A8911186D0D9B154C65489A_02B67129_15A728.pdf?e=.pdf#page=8" target="_blank" rel="noopener">北京交通大学海滨学院 · 分光计实验讲义，第 8 页</a></small></figcaption></figure>
-  <figure><a href="instruments/mercury.png" target="_blank" rel="noopener"><img src="instruments/mercury.png" alt="Hg 汞光源灯室与配套电源" loading="lazy"></a><figcaption><strong>汞光源与配套电源</strong><p>左侧标有 Hg 的灯室提供线光谱，右侧是电源。实验中通过仪器光路观察谱线。</p><small><a href="https://www.pasco.com/products/lab-apparatus/light-and-optics/light-sources-and-lasers/mercury-light-source" target="_blank" rel="noopener">PASCO · SE-6608 汞光源实物图</a></small></figcaption></figure><figure><a href="instruments/ruler.jpg" target="_blank" rel="noopener"><img src="instruments/ruler.jpg" alt="钢制刻度尺的刻线细节" loading="lazy" width="1044" height="632"></a><figcaption><strong>刻度尺</strong><p>沿垂直于刻线的方向测量有效受照宽度，记录数值及单位 mm。</p><small><a href="https://commons.wikimedia.org/wiki/File:Steel_ruler_closeup.jpg" target="_blank" rel="noopener">Ejay · Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figcaption></figure>
+  <figure>
+    <a class="apparatus-photo apparatus-crop apparatus-bench" href="instruments/optics-apparatus.png" target="_blank" rel="noopener" title="查看仪器标注全图">
+      <img src="instruments/optics-apparatus.png" width="1502" height="813" loading="lazy" alt="分光计左侧是望远镜，中央载物台上安装光栅，右侧是平行光管。">
+    </a>
+    <figcaption><strong>分光计和光栅的位置</strong><p>沿光路从右向左看：光从平行光管射向光栅，转动左侧望远镜可以观察不同级次的谱线。</p></figcaption>
+  </figure>
+  <figure>
+    <a class="apparatus-photo" href="instruments/grating-types.png" target="_blank" rel="noopener" title="查看光栅对照原图">
+      <img src="instruments/grating-types.png" width="1214" height="551" loading="lazy" alt="两种光栅并排示意，左图为机制光栅，右图为全息光栅。">
+    </a>
+    <figcaption><strong>机制光栅与全息光栅</strong><p>左图为机械刻划制成的光栅，右图为利用干涉曝光制成的光栅。两图中的竖线表示刻线方向。</p></figcaption>
+  </figure>
+  <figure>
+    <a class="apparatus-photo apparatus-crop apparatus-mirror" href="instruments/optics-apparatus.png" target="_blank" rel="noopener" title="查看仪器标注全图">
+      <img src="instruments/optics-apparatus.png" width="1502" height="813" loading="lazy" alt="黑色镜架上的圆形平面反射镜。">
+    </a>
+    <figcaption><strong>平面反射镜</strong><p>调节时将镜架放在载物台上，通过望远镜观察镜面反射回来的十字像。</p></figcaption>
+  </figure>
+  <figure>
+    <a class="apparatus-photo apparatus-crop apparatus-lamp" href="instruments/optics-apparatus.png" target="_blank" rel="noopener" title="查看仪器标注全图">
+      <img src="instruments/optics-apparatus.png" width="1502" height="813" loading="lazy" alt="右侧是点亮的汞灯，左侧是与灯相连的电源。">
+    </a>
+    <figcaption><strong>汞灯与配套电源</strong><p>把汞灯的出光窗对准平行光管的入射狭缝。</p></figcaption>
+  </figure>
+  <figure><a href="instruments/ruler.jpg" target="_blank" rel="noopener"><img src="instruments/ruler.jpg" alt="钢制刻度尺的刻线细节" loading="lazy" width="1044" height="632"></a><figcaption><strong>刻度尺</strong><p>沿垂直于刻线的方向测量有效受照宽度，记录数值及单位 mm。</p><small><a href="https://commons.wikimedia.org/wiki/File:Steel_ruler_closeup.jpg" target="_blank" rel="noopener">Ejay · Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figcaption></figure>
 </div></div>
 <div class="card prep-unit" data-panel="2" hidden><small>实验原理 · 一</small><h2>光栅衍射</h2><p>先顺着光路找出中央像，再看相邻刻线为什么只在某些方向形成明亮谱线。</p>
 <div class="figgrid"><figure><svg viewBox="0 0 440 205" role="img" aria-label="正入射光路：汞灯经狭缝和平行光管到光栅，零级沿法线，望远镜对准偏转的一级谱线"><g fill="none" stroke-width="3"><path stroke="#b3cabf" d="M24 105H413" stroke-dasharray="6 5"/><path stroke="#f5de95" d="M30 105H220 M90 95H220 M90 115H220"/><path stroke="#89e5a1" d="M220 105L386 43 M220 105L386 167"/><path stroke="#b3cfd3" d="M220 68V145 M54 83V101 M54 109V127 M90 86Q104 105 90 124Q80 105 90 86"/><path stroke="#e9d78e" d="M266 105Q266 94 263 89"/></g><g fill="#eaf4ed" font-size="14"><text x="8" y="156">汞灯</text><text x="44" y="74">狭缝</text><text x="86" y="151">平行光管</text><text x="202" y="164">光栅</text><text x="283" y="34">望远镜对准 +1 级</text><text x="326" y="98">零级 / 法线</text><text x="271" y="90">φ</text><text x="357" y="187">−1 级</text></g></svg><figcaption>图 1　从光源到望远镜的光路（俯视）</figcaption></figure>
