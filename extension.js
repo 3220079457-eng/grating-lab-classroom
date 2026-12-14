@@ -34,8 +34,12 @@ const extensionLab = (() => {
     slitImages.push(slit);
     const copy = svg("use", {href: "#extMotif", opacity: brightness}, by("imageOrders"));
     const label = ["负二级", "负一级", "零级", "正一级", "正二级"][i];
-    svg("text", {x: 375, y: 186 - order*57}, by("imageOrderLabels"), label);
+    svg("text", {x: 402, y: 186 - order*48}, by("imageOrderLabels"), label);
     imageCopies.push(copy);
+    const imageY = 181 - order*48;
+    const orderRays = svg("g", {fill: "none", stroke: "#89cbb3", "stroke-width": 1.2, opacity: brightness}, by("imageOrderRays"));
+    svg("path", {d: `M211 175 L278 ${imageY-15} L390 ${imageY}`}, orderRays);
+    svg("path", {d: `M211 187 L278 ${imageY+15} L390 ${imageY}`}, orderRays);
   });
 
   function setMotif() {
@@ -84,13 +88,14 @@ const extensionLab = (() => {
     const inputX = time < 4 ? 63 + 137*arrival : 63;
     input.setAttribute("transform", "translate(" + inputX + " 181)");
     input.setAttribute("opacity", time < 4 ? 1 : restoredInput);
-    by("imageOrders").setAttribute("opacity", Math.min(1, 4*spread));
     by("imageOrderLabels").setAttribute("opacity", spread);
-    const x = 200 + 140*spread;
+    const x = 200 + 190*spread;
     imageCopies.forEach((copy, i) => {
-      const y = 181 - orderNumbers[i]*57*spread;
+      const y = 181 - orderNumbers[i]*48*spread;
       copy.setAttribute("transform", "translate(" + x + " " + y + ")");
     });
+    by("imageOrderRays").setAttribute("opacity", spread);
+    by("imageOrders").setAttribute("opacity", Math.min(1, 4*spread));
   }
 
   function applyTour() {
