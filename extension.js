@@ -34,12 +34,12 @@ const extensionLab = (() => {
     slitImages.push(slit);
     const copy = svg("use", {href: "#extMotif", opacity: brightness}, by("imageOrders"));
     const label = ["负二级", "负一级", "零级", "正一级", "正二级"][i];
-    svg("text", {x: 402, y: 186 - order*48}, by("imageOrderLabels"), label);
+    svg("text", {x: 407, y: 186 - order*48}, by("imageOrderLabels"), label);
     imageCopies.push(copy);
     const imageY = 181 - order*48;
     const orderRays = svg("g", {fill: "none", stroke: "#89cbb3", "stroke-width": 1.2, opacity: brightness}, by("imageOrderRays"));
-    svg("path", {d: `M211 175 L278 ${imageY-15} L390 ${imageY}`}, orderRays);
-    svg("path", {d: `M211 187 L278 ${imageY+15} L390 ${imageY}`}, orderRays);
+    svg("path", {d: `M101 174 L188 174 L278 ${imageY-15} L392 ${imageY}`}, orderRays);
+    svg("path", {d: `M101 188 L188 188 L278 ${imageY+15} L392 ${imageY}`}, orderRays);
   });
 
   function setMotif() {
